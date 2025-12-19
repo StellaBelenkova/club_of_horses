@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>README Українською - Horse Club</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #3498db; }
+        h2 { color: #34495e; margin-top: 30px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ecf0f1; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 12px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin-bottom: 20px; }
+        pre code { background: none; color: inherit; padding: 0; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад до додатку</a>
+        <h1>Веб-додаток для управління клубом коней</h1>
+        <h2>Опис проєкту</h2>
+        <p>Повнофункціональний веб-додаток для управління клубом коней з інтерфейсом у стилі desktop-додатку. Система забезпечує повний функціонал для ведення обліку коней, бронювань, клієнтів та послуг.</p>
+        <h2>Основні можливості</h2>
+        <ul>
+            <li>✅ Управління кіньми (додавання, редагування, видалення, пошук)</li>
+            <li>✅ Управління бронюваннями (створення, редагування, видалення)</li>
+            <li>✅ Каталог послуг з можливістю швидкого бронювання</li>
+            <li>✅ Dashboard зі статистикою та швидкими діями</li>
+            <li>✅ REST API (Mock API + Express Server)</li>
+            <li>✅ Адаптивний дизайн</li>
+            <li>✅ Модальні вікна для форм</li>
+            <li>✅ Toast-повідомлення</li>
+        </ul>
+        <h2>Швидкий старт</h2>
+        <h3>Варіант 1: Без встановлення (рекомендовано)</h3>
+        <p>Просто відкрийте файл <code>index.html</code> у браузері - додаток працює з Mock API!</p>
+        <h3>Варіант 2: З Express сервером</h3>
+        <ol>
+            <li>Встановіть Node.js: <a href="https://nodejs.org/">https://nodejs.org/</a></li>
+            <li>Встановіть залежності:
+                <pre><code>npm install express cors</code></pre>
+            </li>
+            <li>Запустіть сервер:
+                <pre><code>node server.js</code></pre>
+            </li>
+            <li>Відкрийте: <code>http://localhost:3000</code></li>
+        </ol>
+        <h2>Генерація PDF документації</h2>
+        <ol>
+            <li>Встановіть WeasyPrint:
+                <pre><code>pip install weasyprint</code></pre>
+            </li>
+            <li>Запустіть генератор:
+                <pre><code>python generate_documentation.py</code></pre>
+            </li>
+        </ol>
+        <p>Результат: <code>Курсова_робота_документація.pdf</code></p>
+    </div>
+</body>
+</html>
+

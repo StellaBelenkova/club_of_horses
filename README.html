@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>README - Horse Club</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #3498db; }
+        h2 { color: #34495e; margin-top: 30px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ecf0f1; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 12px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin-bottom: 20px; }
+        pre code { background: none; color: inherit; padding: 0; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        img { max-width: 100%; height: auto; border-radius: 5px; margin: 20px 0; }
+        hr { border: none; border-top: 2px solid #ecf0f1; margin: 30px 0; }
+        strong { color: #2c3e50; font-weight: 600; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад до додатку</a>
+        <h1>🐴 Horse Club - Desktop Application</h1>
+        <p>Modern desktop-style web application for a horse club with pastel design and full API integration.</p>
+        <h2>✨ Features</h2>
+        <ul>
+            <li>🎨 Pastel color palette</li>
+            <li>💻 Desktop app-style interface (not a website)</li>
+            <li>⚡ Pure HTML/CSS/JavaScript (no dependencies)</li>
+            <li>🎯 Modern UI/UX design</li>
+            <li>🌟 Smooth animations and transitions</li>
+            <li>📧 Contact form</li>
+            <li>🔌 <strong>Complete REST API</strong> (Mock API + Express Server)</li>
+            <li>📊 Real-time data loading from API</li>
+            <li>💾 Data persistence (localStorage or file-based)</li>
+        </ul>
+        <h2>🚀 Quick Start</h2>
+        <h3>Option 1: Open in Browser (Recommended - Mock API)</h3>
+        <p>Simply double-click <code>index.html</code> to open in your browser - the app works immediately with Mock API using localStorage!</p>
+        <h3>Option 2: With Express API Server</h3>
+        <ol>
+            <li><strong>Install Node.js</strong> (if not installed)
+                <ul>
+                    <li>Download from: <a href="https://nodejs.org/">https://nodejs.org/</a></li>
+                </ul>
+            </li>
+            <li><strong>Install dependencies:</strong>
+                <pre><code>npm install express cors</code></pre>
+            </li>
+            <li><strong>Start the server:</strong>
+                <pre><code>node server.js</code></pre>
+            </li>
+            <li><strong>Open in browser:</strong>
+                <ul>
+                    <li><code>http://localhost:3000</code></li>
+                </ul>
+            </li>
+        </ol>
+        <p>The app will automatically use the Express API server when available, or fall back to Mock API.</p>
+        <h2>📁 Project Structure</h2>
+        <pre><code>club_of_horses/
+├── index.html          # Main HTML file
+├── styles.css          # All styles
+├── script.js           # JavaScript functionality
+├── api.js              # Mock API (localStorage)
+├── server.js           # Express API Server
+├── server-package.json # Server dependencies
+├── API_README.md       # API documentation
+└── README.md           # This file</code></pre>
+        <h2>🎨 Color Palette</h2>
+        <p>The project uses a pastel color palette:</p>
+        <ul>
+            <li>Pastel Pink: <code>#FFE5E5</code></li>
+            <li>Pastel Lavender: <code>#E8D5FF</code></li>
+            <li>Pastel Mint: <code>#D5FFE8</code></li>
+            <li>Pastel Peach: <code>#FFE8D5</code></li>
+            <li>Pastel Blue: <code>#D5E8FF</code></li>
+            <li>Pastel Yellow: <code>#FFF8D5</code></li>
+        </ul>
+        <h2>🔌 API Features</h2>
+        <p>The application includes a complete REST API:</p>
+        <ul>
+            <li><strong>Mock API (api.js)</strong>: Works without server, uses localStorage</li>
+            <li><strong>Express Server (server.js)</strong>: Full REST API with file storage</li>
+            <li><strong>Endpoints</strong>: Horses, Bookings, Clients, Services, Statistics</li>
+            <li><strong>Auto-detection</strong>: Uses Express API if available, falls back to Mock API</li>
+        </ul>
+        <p>See <code>API_README.md</code> for complete API documentation.</p>
+        <h2>🛠️ Technologies</h2>
+        <ul>
+            <li><strong>HTML5</strong> - Structure</li>
+            <li><strong>CSS3</strong> - Styling with CSS variables and animations</li>
+            <li><strong>Vanilla JavaScript</strong> - No framework dependencies</li>
+            <li><strong>REST API</strong> - Mock API (localStorage) + Express Server</li>
+            <li><strong>Express.js</strong> - API server (optional)</li>
+        </ul>
+        <h2>📝 License</h2>
+        <p>This project is created for demonstration purposes.</p>
+        <h2>👨‍💻 Development</h2>
+        <p>To make changes:</p>
+        <ol>
+            <li>Edit <code>index.html</code> to change structure</li>
+            <li>Modify styles in <code>styles.css</code></li>
+            <li>Add functionality in <code>script.js</code></li>
+            <li>Update API endpoints in <code>api.js</code> or <code>server.js</code></li>
+            <li>Just refresh the page in browser!</li>
+        </ol>
+        <h2>📚 API Documentation</h2>
+        <p>See <code>API_README.md</code> for complete API documentation including:</p>
+        <ul>
+            <li>All available endpoints</li>
+            <li>Request/response examples</li>
+            <li>Usage instructions</li>
+            <li>Testing methods</li>
+        </ul>
+        <hr>
+        <p>Made with ❤️ for Horse Club</p>
+    </div>
+</body>
+</html>
+

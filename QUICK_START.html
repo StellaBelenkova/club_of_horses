@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start Guide - Horse Club</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #3498db; }
+        h2 { color: #34495e; margin-top: 30px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ecf0f1; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 12px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin-bottom: 20px; }
+        pre code { background: none; color: inherit; padding: 0; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; }
+        hr { border: none; border-top: 2px solid #ecf0f1; margin: 30px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад до додатку</a>
+        <h1>🚀 Quick Start Guide</h1>
+        <h2>Option 1: Use Without Server (Recommended - No Installation Needed)</h2>
+        <p><strong>Just open <code>index.html</code> in your browser!</strong></p>
+        <ol>
+            <li>Double-click <code>index.html</code> file</li>
+            <li>The app will work immediately with Mock API (localStorage)</li>
+            <li>All data is stored in your browser</li>
+        </ol>
+        <p><strong>That's it!</strong> No Node.js, no npm, no installation required.</p>
+        <hr>
+        <h2>Option 2: Use With Express API Server (Optional)</h2>
+        <p>If you want to use the full Express API server:</p>
+        <h3>Step 1: Install Node.js</h3>
+        <p>Download and install Node.js from: <a href="https://nodejs.org/">https://nodejs.org/</a></p>
+        <ul>
+            <li>Choose the LTS (Long Term Support) version</li>
+            <li>Follow the installation wizard</li>
+            <li>Restart your terminal/PowerShell after installation</li>
+        </ul>
+        <h3>Step 2: Verify Installation</h3>
+        <p>Open PowerShell and run:</p>
+        <pre><code>node --version
+npm --version</code></pre>
+        <h3>Step 3: Install Dependencies</h3>
+        <pre><code>npm install express cors</code></pre>
+        <h3>Step 4: Start the Server</h3>
+        <pre><code>node server.js</code></pre>
+        <h3>Step 5: Open the App</h3>
+        <p>Open your browser and go to: <code>http://localhost:3000</code></p>
+        <hr>
+        <h2>Troubleshooting</h2>
+        <h3>"npm is not recognized"</h3>
+        <ul>
+            <li>Node.js is not installed</li>
+            <li>Install Node.js from <a href="https://nodejs.org/">https://nodejs.org/</a></li>
+            <li>Restart PowerShell after installation</li>
+        </ul>
+        <h3>"node is not recognized"</h3>
+        <ul>
+            <li>Node.js is not installed or not in PATH</li>
+            <li>Install Node.js from <a href="https://nodejs.org/">https://nodejs.org/</a></li>
+            <li>Restart PowerShell after installation</li>
+        </ul>
+        <h2>Which Option to Choose?</h2>
+        <p><strong>Choose Option 1 if:</strong></p>
+        <ul>
+            <li>✅ You want to use the app immediately</li>
+            <li>✅ You don't want to install anything</li>
+            <li>✅ You're just testing/exploring</li>
+            <li>✅ You don't need shared data across devices</li>
+        </ul>
+        <p><strong>Choose Option 2 if:</strong></p>
+        <ul>
+            <li>✅ You want persistent file-based storage</li>
+            <li>✅ You want to share data across multiple browsers/devices</li>
+            <li>✅ You want to integrate with other systems</li>
+            <li>✅ You're developing/deploying the app</li>
+        </ul>
+    </div>
+</body>
+</html>
+

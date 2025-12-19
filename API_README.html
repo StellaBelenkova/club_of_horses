@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Horse Club</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #3498db; }
+        h2 { color: #34495e; margin-top: 30px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ecf0f1; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 12px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin-bottom: 20px; }
+        pre code { background: none; color: inherit; padding: 0; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад до додатку</a>
+        <h1>Horse Club API Documentation</h1>
+        <h2>Overview</h2>
+        <p>The Horse Club application includes a complete REST API for managing horses, bookings, clients, and services. The API is available in two versions:</p>
+        <ol>
+            <li><strong>Mock API (api.js)</strong> - Works without a server, uses localStorage</li>
+            <li><strong>Express API Server (server.js)</strong> - Full REST API server with file-based storage</li>
+        </ol>
+        <h2>Quick Start</h2>
+        <h3>Option 1: Mock API (No Server Required)</h3>
+        <p>The mock API is already integrated and works immediately when you open <code>index.html</code> in a browser. It uses localStorage to store data.</p>
+        <h3>Option 2: Express API Server</h3>
+        <ol>
+            <li><strong>Install Node.js</strong> (if not already installed)
+                <ul>
+                    <li>Download from: <a href="https://nodejs.org/">https://nodejs.org/</a></li>
+                </ul>
+            </li>
+            <li><strong>Install dependencies:</strong>
+                <pre><code>npm install express cors</code></pre>
+            </li>
+            <li><strong>Start the server:</strong>
+                <pre><code>node server.js</code></pre>
+            </li>
+            <li><strong>Access the application:</strong>
+                <ul>
+                    <li>Open <code>http://localhost:3000</code> in your browser</li>
+                    <li>API endpoints: <code>http://localhost:3000/api</code></li>
+                </ul>
+            </li>
+        </ol>
+        <h2>API Endpoints</h2>
+        <h3>Horses</h3>
+        <ul>
+            <li><code>GET /api/horses</code> - Get all horses</li>
+            <li><code>GET /api/horses/:id</code> - Get single horse</li>
+            <li><code>POST /api/horses</code> - Create new horse</li>
+            <li><code>PUT /api/horses/:id</code> - Update horse</li>
+            <li><code>DELETE /api/horses/:id</code> - Delete horse</li>
+        </ul>
+        <p><strong>Example Request:</strong></p>
+        <pre><code>// Create horse
+const response = await fetch('/api/horses', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+        name: 'Thunder',
+        breed: 'Quarter Horse',
+        age: 5,
+        status: 'available'
+    })
+});</code></pre>
+        <h3>Bookings</h3>
+        <ul>
+            <li><code>GET /api/bookings</code> - Get all bookings</li>
+            <li><code>GET /api/bookings/:id</code> - Get single booking</li>
+            <li><code>POST /api/bookings</code> - Create new booking</li>
+            <li><code>PUT /api/bookings/:id</code> - Update booking</li>
+            <li><code>DELETE /api/bookings/:id</code> - Delete booking</li>
+        </ul>
+        <h3>Clients</h3>
+        <ul>
+            <li><code>GET /api/clients</code> - Get all clients</li>
+            <li><code>POST /api/clients</code> - Create new client</li>
+        </ul>
+        <h3>Services</h3>
+        <ul>
+            <li><code>GET /api/services</code> - Get all services</li>
+        </ul>
+        <h3>Statistics</h3>
+        <ul>
+            <li><code>GET /api/stats</code> - Get dashboard statistics</li>
+        </ul>
+        <h2>Response Format</h2>
+        <p>All API responses follow this format:</p>
+        <p><strong>Success:</strong></p>
+        <pre><code>{
+    "success": true,
+    "data": { ... }
+}</code></pre>
+        <p><strong>Error:</strong></p>
+        <pre><code>{
+    "success": false,
+    "error": "Error message"
+}</code></pre>
+    </div>
+</body>
+</html>
+

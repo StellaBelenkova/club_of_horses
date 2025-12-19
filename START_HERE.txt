@@ -1,0 +1,76 @@
+================================================================================
+                    HORSE CLUB DESKTOP APPLICATION
+                          QUICK START GUIDE
+================================================================================
+
+✅ GOOD NEWS: You DON'T need Node.js to use this app!
+
+================================================================================
+                    METHOD 1: USE WITHOUT SERVER (EASIEST)
+================================================================================
+
+1. Find the file "index.html" in this folder
+2. Double-click on "index.html"
+3. The app will open in your browser
+4. Everything works! No installation needed!
+
+The app uses Mock API with localStorage - all data is saved in your browser.
+
+================================================================================
+                    METHOD 2: USE WITH SERVER (OPTIONAL)
+================================================================================
+
+If you want to use the Express API server (optional):
+
+STEP 1: Install Node.js
+   - Go to: https://nodejs.org/
+   - Download the LTS version
+   - Install it
+   - RESTART your PowerShell/terminal after installation
+
+STEP 2: Verify installation
+   - Open PowerShell
+   - Type: node --version
+   - Type: npm --version
+   - You should see version numbers
+
+STEP 3: Install dependencies
+   - In PowerShell, navigate to this folder
+   - Type: npm install express cors
+
+STEP 4: Start server
+   - Type: node server.js
+   - You should see: "🚀 Horse Club API Server running on http://localhost:3000"
+
+STEP 5: Open browser
+   - Go to: http://localhost:3000
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+Problem: "npm is not recognized"
+Solution: Node.js is not installed. Use METHOD 1 instead (just open index.html)
+
+Problem: "node is not recognized"  
+Solution: Node.js is not installed or not in PATH. Use METHOD 1 instead.
+
+Problem: App doesn't load
+Solution: Make sure you opened index.html, not another file
+
+Problem: Data disappears
+Solution: Mock API uses browser localStorage. Don't clear browser data.
+
+================================================================================
+                          RECOMMENDATION
+================================================================================
+
+⭐ START WITH METHOD 1 - Just open index.html!
+
+The app works perfectly without any server. You can always set up the server
+later if you need file-based storage or want to share data across devices.
+
+================================================================================
+
+
+

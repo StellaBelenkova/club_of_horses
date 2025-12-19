@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Pastel Color Palette */
+  --pastel-pink: #FFE5E5;
+  --pastel-lavender: #E8D5FF;
+  --pastel-mint: #D5FFE8;
+  --pastel-peach: #FFE8D5;
+  --pastel-blue: #D5E8FF;
+  --pastel-yellow: #FFF8D5;
+  --pastel-cream: #FFFBF0;
+  --pastel-rose: #FFD5E5;
+  
+  /* Accent Colors */
+  --accent-rose: #FFB3C6;
+  --accent-lavender: #C8A2D8;
+  --accent-mint: #A8E6CF;
+  --accent-peach: #FFC8A2;
+  
+  /* Text Colors */
+  --text-dark: #4A4A4A;
+  --text-medium: #6B6B6B;
+  --text-light: #8B8B8B;
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+  
+  /* Fonts */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--pastel-cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 50px 0;
+  }
+  
+  .container {
+    padding: 0 15px;
+  }
+}
+
+
+

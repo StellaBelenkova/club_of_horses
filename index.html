@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Club - Desktop App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Desktop App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="app-logo">
+                    <span class="logo-icon">🐴</span>
+                    <span class="logo-text">Horse Club</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="horses">
+                    <span class="nav-icon">🐴</span>
+                    <span class="nav-text">Horses</span>
+                </a>
+                <a href="#" class="nav-item" data-section="services">
+                    <span class="nav-icon">🏇</span>
+                    <span class="nav-text">Services</span>
+                </a>
+                <a href="#" class="nav-item" data-section="bookings">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Bookings</span>
+                </a>
+                <a href="#" class="nav-item" data-section="contacts">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Contacts</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+                <a href="test-runner.html" class="nav-item" target="_blank">
+                    <span class="nav-icon">🧪</span>
+                    <span class="nav-text">Tests</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div id="userProfileSection" style="display: none;">
+                    <div class="user-profile">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <div class="user-name" id="adminUserName">Admin</div>
+                            <div class="user-role" id="adminUserRole">Manager</div>
+                        </div>
+                    </div>
+                    <button class="btn-logout-sidebar" onclick="adminLogout()">Вийти</button>
+                </div>
+                <div id="loginSection">
+                    <button class="btn-login-sidebar" onclick="showLoginModal()">Вхід / Реєстрація</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <button class="icon-btn" title="Notifications">🔔</button>
+                    <button class="icon-btn" title="Search">🔍</button>
+                    <button class="icon-btn" title="Settings">⚙️</button>
+                </div>
+            </header>
+
+            <!-- Content Windows -->
+            <div class="content-area">
+                <!-- Dashboard Window -->
+                <div class="window active" id="dashboard">
+                    <div class="window-header">
+                        <h2>Overview</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--pastel-pink);">🐴</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">24</div>
+                                    <div class="stat-label">Total Horses</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--pastel-lavender);">📅</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Today's Bookings</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--pastel-mint);">👥</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label">Active Clients</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: var(--pastel-peach);">💰</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">$8.5K</div>
+                                    <div class="stat-label">Monthly Revenue</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3>Recent Activity</h3>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">🏇</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New booking created</div>
+                                            <div class="activity-time">2 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">🐴</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Horse "Elegant" checked</div>
+                                            <div class="activity-time">15 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">👤</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New client registered</div>
+                                            <div class="activity-time">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <h3>Quick Actions</h3>
+                                <div class="quick-actions">
+                                    <button class="action-btn" onclick="openBookingModal()">➕ New Booking</button>
+                                    <button class="action-btn" onclick="openHorseModal()">🐴 Add Horse</button>
+                                    <button class="action-btn" onclick="openClientModal()">👤 New Client</button>
+                                    <button class="action-btn" onclick="showMessage('Reports feature coming soon!', 'info')">📊 View Reports</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horses Window -->
+                <div class="window" id="horses">
+                    <div class="window-header">
+                        <h2>Horses Management</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="toolbar">
+                            <input type="search" placeholder="Search horses..." class="search-input" id="horseSearch" oninput="filterHorses()">
+                            <button class="btn-primary" onclick="openHorseModal()">➕ Add Horse</button>
+                        </div>
+                        <div class="horses-grid" id="horsesGrid">
+                            <div class="horse-card">
+                                <div class="horse-image" style="background: var(--pastel-pink);">
+                                    <div class="horse-emoji">🐴</div>
+                                </div>
+                                <div class="horse-details">
+                                    <h3>Elegant</h3>
+                                    <p class="horse-breed">Arabian</p>
+                                    <p class="horse-age">8 years old</p>
+                                    <div class="horse-status available">Available</div>
+                                    <button class="btn-secondary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="horse-card">
+                                <div class="horse-image" style="background: var(--pastel-lavender);">
+                                    <div class="horse-emoji">🐴</div>
+                                </div>
+                                <div class="horse-details">
+                                    <h3>Wind</h3>
+                                    <p class="horse-breed">English Thoroughbred</p>
+                                    <p class="horse-age">6 years old</p>
+                                    <div class="horse-status available">Available</div>
+                                    <button class="btn-secondary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="horse-card">
+                                <div class="horse-image" style="background: var(--pastel-mint);">
+                                    <div class="horse-emoji">🐴</div>
+                                </div>
+                                <div class="horse-details">
+                                    <h3>Star</h3>
+                                    <p class="horse-breed">Friesian</p>
+                                    <p class="horse-age">10 years old</p>
+                                    <div class="horse-status booked">Booked</div>
+                                    <button class="btn-secondary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="horse-card">
+                                <div class="horse-image" style="background: var(--pastel-peach);">
+                                    <div class="horse-emoji">🐴</div>
+                                </div>
+                                <div class="horse-details">
+                                    <h3>Noble</h3>
+                                    <p class="horse-breed">Andalusian</p>
+                                    <p class="horse-age">7 years old</p>
+                                    <div class="horse-status available">Available</div>
+                                    <button class="btn-secondary">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Window -->
+                <div class="window" id="services">
+                    <div class="window-header">
+                        <h2>Services</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="services-list">
+                            <div class="service-item">
+                                <div class="service-icon" style="background: var(--pastel-pink);">🏇</div>
+                                <div class="service-info">
+                                    <h3>Horseback Riding</h3>
+                                    <p>Individual and group lessons for all skill levels</p>
+                                    <div class="service-price">$50/hour</div>
+                                </div>
+                                <button class="btn-primary">Book Now</button>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon" style="background: var(--pastel-lavender);">👶</div>
+                                <div class="service-info">
+                                    <h3>Children's Programs</h3>
+                                    <p>Special programs for kids to learn horse care and riding</p>
+                                    <div class="service-price">$40/hour</div>
+                                </div>
+                                <button class="btn-primary">Book Now</button>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon" style="background: var(--pastel-mint);">🎓</div>
+                                <div class="service-info">
+                                    <h3>Professional Training</h3>
+                                    <p>Advanced courses for aspiring professional riders</p>
+                                    <div class="service-price">$75/hour</div>
+                                </div>
+                                <button class="btn-primary">Book Now</button>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-icon" style="background: var(--pastel-peach);">🐴</div>
+                                <div class="service-info">
+                                    <h3>Horse Care</h3>
+                                    <p>Learn proper care, feeding, and interaction with horses</p>
+                                    <div class="service-price">$35/hour</div>
+                                </div>
+                                <button class="btn-primary">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bookings Window -->
+                <div class="window" id="bookings">
+                    <div class="window-header">
+                        <h2>Bookings</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="toolbar">
+                            <input type="search" placeholder="Search bookings..." class="search-input" id="bookingSearch" oninput="filterBookings()">
+                            <button class="btn-primary" onclick="openBookingModal()">➕ New Booking</button>
+                        </div>
+                        <div class="bookings-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Client</th>
+                                        <th>Horse</th>
+                                        <th>Service</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <tr>
+                                        <td>2024-01-15</td>
+                                        <td>10:00 AM</td>
+                                        <td>John Doe</td>
+                                        <td>Elegant</td>
+                                        <td>Horseback Riding</td>
+                                        <td><span class="status-badge confirmed">Confirmed</span></td>
+                                        <td>
+                                            <button class="btn-icon">✏️</button>
+                                            <button class="btn-icon">🗑️</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-15</td>
+                                        <td>2:00 PM</td>
+                                        <td>Jane Smith</td>
+                                        <td>Wind</td>
+                                        <td>Children's Program</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn-icon">✏️</button>
+                                            <button class="btn-icon">🗑️</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-16</td>
+                                        <td>11:00 AM</td>
+                                        <td>Mike Johnson</td>
+                                        <td>Star</td>
+                                        <td>Professional Training</td>
+                                        <td><span class="status-badge confirmed">Confirmed</span></td>
+                                        <td>
+                                            <button class="btn-icon">✏️</button>
+                                            <button class="btn-icon">🗑️</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Window -->
+                <div class="window" id="contacts">
+                    <div class="window-header">
+                        <h2>Contacts</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="contact-form-container">
+                            <div class="contact-info-panel">
+                                <h3>Contact Information</h3>
+                                <div class="info-item">
+                                    <span class="info-label">📍 Address</span>
+                                    <span class="info-value">123 Horse Street, City, Country</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">📞 Phone</span>
+                                    <span class="info-value">+1 (555) 123-4567</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">✉️ Email</span>
+                                    <span class="info-value">info@horseclub.com</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">🕒 Hours</span>
+                                    <span class="info-value">Mon-Fri: 9:00 AM - 8:00 PM<br>Sat-Sun: 10:00 AM - 6:00 PM</span>
+                                </div>
+                            </div>
+                            <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                                <h3>Send Message</h3>
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" name="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Message</label>
+                                    <textarea name="message" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Window -->
+                <div class="window" id="settings">
+                    <div class="window-header">
+                        <h2>Settings</h2>
+                        <div class="window-controls">
+                            <button class="window-btn">−</button>
+                            <button class="window-btn">□</button>
+                            <button class="window-btn">×</button>
+                        </div>
+                    </div>
+                    <div class="window-content">
+                        <div class="settings-panel">
+                            <div class="settings-section">
+                                <h3>Appearance</h3>
+                                <div class="setting-item">
+                                    <label>Theme</label>
+                                    <select class="setting-input">
+                                        <option>Light</option>
+                                        <option>Dark</option>
+                                        <option>Auto</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Language</label>
+                                    <select class="setting-input">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="settings-section">
+                                <h3>Notifications</h3>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Email notifications
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Booking reminders
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox"> Marketing emails
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Horse Modal -->
+    <div id="horseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="horseModalTitle">Add Horse</h2>
+                <button class="modal-close" onclick="closeModal('horseModal')">&times;</button>
+            </div>
+            <form id="horseForm" onsubmit="handleHorseSubmit(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Breed *</label>
+                    <input type="text" name="breed" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" name="age" min="1" max="30" required>
+                </div>
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select name="status" required>
+                        <option value="available">Available</option>
+                        <option value="booked">Booked</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image Emoji</label>
+                    <input type="text" name="image" value="🐴" maxlength="2">
+                </div>
+                <input type="hidden" name="id" id="horseId">
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('horseModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="bookingModalTitle">Create Booking</h2>
+                <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                <div class="form-group">
+                    <label>Client Name *</label>
+                    <input type="text" name="client" id="bookingClient" required>
+                </div>
+                <div class="form-group">
+                    <label>Horse *</label>
+                    <select name="horseId" id="bookingHorseId" required>
+                        <option value="">Select a horse...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Service *</label>
+                    <select name="service" id="bookingService" required>
+                        <option value="">Select a service...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time *</label>
+                    <input type="time" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <input type="hidden" name="id" id="bookingId">
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Booking Modal -->
+    <div id="serviceBookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Service</h2>
+                <button class="modal-close" onclick="closeModal('serviceBookingModal')">&times;</button>
+            </div>
+            <form id="serviceBookingForm" onsubmit="handleServiceBookingSubmit(event)">
+                <div class="form-group">
+                    <label>Service</label>
+                    <input type="text" id="serviceBookingName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" id="serviceBookingPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Client Name *</label>
+                    <input type="text" name="client" required>
+                </div>
+                <div class="form-group">
+                    <label>Horse *</label>
+                    <select name="horseId" required>
+                        <option value="">Select a horse...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time *</label>
+                    <input type="time" name="time" required>
+                </div>
+                <input type="hidden" name="serviceId" id="serviceBookingServiceId">
+                <input type="hidden" name="service" id="serviceBookingServiceName">
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('serviceBookingModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Book Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content modal-login">
+            <div class="modal-header">
+                <h2>Вхід / Реєстрація</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchLoginTab('login')">Вхід</button>
+                <button class="tab-btn" onclick="switchLoginTab('register')">Реєстрація</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="modalLoginForm" class="login-form active" onsubmit="handleModalLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="isAdmin"> Вхід як адміністратор
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Увійти</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="modalRegisterForm" class="login-form" onsubmit="handleModalRegister(event)">
+                <div class="form-group">
+                    <label>Ім'я</label>
+                    <input type="text" name="name" required placeholder="Ваше ім'я">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" name="phone" required placeholder="+380 (XX) XXX-XX-XX">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required placeholder="Мінімум 6 символів" minlength="6">
+                </div>
+                <button type="submit" class="btn-primary btn-full">Зареєструватися</button>
+            </form>
+            
+            <div id="modalLoginMessage" class="message"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="app-functions.js"></script>
+    
+    <script>
+        // Show login modal
+        function showLoginModal() {
+            openModal('loginModal');
+        }
+        
+        // Switch login tabs
+        function switchLoginTab(tab) {
+            document.querySelectorAll('#loginModal .tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('#loginModal .login-form').forEach(form => form.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelectorAll('#loginModal .tab-btn')[0].classList.add('active');
+                document.getElementById('modalLoginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('#loginModal .tab-btn')[1].classList.add('active');
+                document.getElementById('modalRegisterForm').classList.add('active');
+            }
+            
+            document.getElementById('modalLoginMessage').classList.remove('show');
+        }
+        
+        // Handle modal login
+        function handleModalLogin(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const isAdmin = formData.get('isAdmin') === 'on';
+            
+            const result = auth.login(email, password);
+            
+            const messageEl = document.getElementById('modalLoginMessage');
+            if (result.success) {
+                const user = result.data;
+                
+                // Check if trying to login as admin
+                if (isAdmin && user.role !== 'admin') {
+                    messageEl.textContent = 'Цей акаунт не має прав адміністратора';
+                    messageEl.className = 'message show error';
+                    return;
+                }
+                
+                messageEl.textContent = 'Успішний вхід!';
+                messageEl.className = 'message show success';
+                
+                setTimeout(() => {
+                    closeModal('loginModal');
+                    updateUserInterface();
+                    if (window.showMessage) {
+                        showMessage('Ласкаво просимо, ' + user.name + '!', 'success');
+                    }
+                }, 1000);
+            } else {
+                messageEl.textContent = result.error || 'Помилка входу';
+                messageEl.className = 'message show error';
+            }
+        }
+        
+        // Handle modal register
+        function handleModalRegister(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const userData = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                password: formData.get('password')
+            };
+            
+            const result = auth.register(userData);
+            
+            const messageEl = document.getElementById('modalLoginMessage');
+            if (result.success) {
+                messageEl.textContent = 'Реєстрація успішна! Виконується вхід...';
+                messageEl.className = 'message show success';
+                
+                setTimeout(() => {
+                    auth.login(userData.email, userData.password);
+                    closeModal('loginModal');
+                    updateUserInterface();
+                    if (window.showMessage) {
+                        showMessage('Ласкаво просимо, ' + userData.name + '!', 'success');
+                    }
+                }, 1000);
+            } else {
+                messageEl.textContent = result.error || 'Помилка реєстрації';
+                messageEl.className = 'message show error';
+            }
+        }
+        
+        // Update user interface
+        function updateUserInterface() {
+            const user = auth.getCurrentUser();
+            if (user) {
+                document.getElementById('userProfileSection').style.display = 'block';
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminUserName').textContent = user.name;
+                document.getElementById('adminUserRole').textContent = user.role === 'admin' ? 'Administrator' : 'Client';
+            } else {
+                document.getElementById('userProfileSection').style.display = 'none';
+                document.getElementById('loginSection').style.display = 'block';
+            }
+        }
+        
+        // Admin logout function
+        function adminLogout() {
+            if (confirm('Ви впевнені, що хочете вийти?')) {
+                if (typeof auth !== 'undefined') {
+                    auth.logout();
+                }
+                updateUserInterface();
+                if (window.showMessage) {
+                    showMessage('Ви вийшли з системи', 'info');
+                }
+            }
+        }
+        
+        // Check auth on load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof auth !== 'undefined') {
+                updateUserInterface();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій профіль - Horse Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="client-styles.css">
+</head>
+<body>
+    <div class="client-app">
+        <!-- Header -->
+        <header class="client-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🐴</span>
+                    <span class="logo-text">Horse Club</span>
+                </div>
+                <nav class="client-nav">
+                    <a href="#trainings" class="nav-link active" onclick="showSection('trainings')">Мої тренування</a>
+                    <a href="#horses" class="nav-link" onclick="showSection('horses')">Наші коні</a>
+                    <a href="#simulation" class="nav-link" onclick="showSection('simulation')">Симуляція</a>
+                    <a href="#profile" class="nav-link" onclick="showSection('profile')">Профіль</a>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name" id="userName">Користувач</span>
+                    <button class="btn-logout" onclick="logout()">Вийти</button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="client-content">
+            <!-- Мої тренування -->
+            <section id="trainings" class="section active">
+                <div class="section-header">
+                    <h1>Мої тренування</h1>
+                    <button class="btn-primary" onclick="openBookingModal()">➕ Забронювати тренування</button>
+                </div>
+                
+                <div class="trainings-list" id="trainingsList">
+                    <div class="loading">Завантаження...</div>
+                </div>
+            </section>
+            
+            <!-- Наші коні -->
+            <section id="horses" class="section">
+                <div class="section-header">
+                    <h1>Наші коні</h1>
+                </div>
+                
+                <div class="horses-grid" id="horsesGrid">
+                    <div class="loading">Завантаження...</div>
+                </div>
+            </section>
+            
+            <!-- Симуляція -->
+            <section id="simulation" class="section">
+                <div class="section-header">
+                    <h1>Симуляція верхової їзди</h1>
+                    <p class="section-subtitle">Відчуйте себе вершником!</p>
+                </div>
+                
+                <div class="simulation-container">
+                    <div class="simulation-area">
+                        <div class="horse-simulation" id="horseSimulation">
+                            <div class="horse-display">🐴</div>
+                            <div class="horse-name" id="simHorseName">Оберіть коня</div>
+                        </div>
+                        <div class="simulation-controls">
+                            <div class="control-group">
+                                <label>Оберіть коня:</label>
+                                <select id="simHorseSelect" onchange="selectHorseForSimulation()">
+                                    <option value="">-- Оберіть коня --</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Швидкість:</label>
+                                <input type="range" id="speedControl" min="1" max="10" value="5" oninput="updateSpeed(this.value)">
+                                <span id="speedValue">5</span>
+                            </div>
+                            <div class="control-group">
+                                <label>Режим:</label>
+                                <select id="modeSelect" onchange="changeMode()">
+                                    <option value="walk">Крок</option>
+                                    <option value="trot">Рись</option>
+                                    <option value="canter">Галоп</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary" id="startSimBtn" onclick="startSimulation()">▶️ Почати симуляцію</button>
+                            <button class="btn-secondary" id="stopSimBtn" onclick="stopSimulation()" style="display:none">⏹️ Зупинити</button>
+                        </div>
+                        <div class="simulation-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Відстань</div>
+                                <div class="stat-value" id="distance">0 м</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Час</div>
+                                <div class="stat-value" id="simTime">0:00</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Швидкість</div>
+                                <div class="stat-value" id="currentSpeed">0 км/год</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="simulation-info">
+                        <h3>Інструкція</h3>
+                        <ul>
+                            <li>Оберіть коня для симуляції</li>
+                            <li>Налаштуйте швидкість та режим</li>
+                            <li>Натисніть "Почати симуляцію"</li>
+                            <li>Спостерігайте за рухом коня</li>
+                            <li>Відстежуйте статистику</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Профіль -->
+            <section id="profile" class="section">
+                <div class="section-header">
+                    <h1>Мій профіль</h1>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <h2>Особиста інформація</h2>
+                        <div class="profile-info" id="profileInfo">
+                            <div class="info-row">
+                                <span class="info-label">Ім'я:</span>
+                                <span class="info-value" id="profileName">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value" id="profileEmail">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Телефон:</span>
+                                <span class="info-value" id="profilePhone">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Загальна кількість тренувань:</span>
+                                <span class="info-value" id="totalTrainings">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Забронювати тренування</h2>
+                <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="handleClientBooking(event)">
+                <div class="form-group">
+                    <label>Оберіть коня *</label>
+                    <select name="horseId" id="clientBookingHorse" required>
+                        <option value="">Оберіть коня...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Послуга *</label>
+                    <select name="service" id="clientBookingService" required>
+                        <option value="">Оберіть послугу...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата *</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Час *</label>
+                    <input type="time" name="time" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('bookingModal')">Скасувати</button>
+                    <button type="submit" class="btn-primary">Забронювати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    
+    <script src="api.js"></script>
+    <script src="client-app.js"></script>
+</body>
+</html>
+

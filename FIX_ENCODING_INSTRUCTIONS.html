@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виправлення кодування - Horse Club</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #3498db; }
+        h2 { color: #34495e; margin-top: 30px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #ecf0f1; }
+        h3 { color: #34495e; margin-top: 25px; margin-bottom: 12px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e74c3c; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin-bottom: 20px; }
+        pre code { background: none; color: inherit; padding: 0; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #3498db; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 4px; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад до додатку</a>
+        <h1>Виправлення кодування українських символів</h1>
+        <div class="warning">
+            <strong>⚠️ Проблема:</strong> Якщо замість українських символів відображаються квадратики (□), це означає проблему з кодуванням файлів.
+        </div>
+        <h2>1. Автоматичне виправлення (рекомендовано)</h2>
+        <p>Запустіть скрипт для автоматичного виправлення всіх файлів:</p>
+        <pre><code>python fix_encoding.py</code></pre>
+        <p>Цей скрипт:</p>
+        <ul>
+            <li>✅ Конвертує всі файли (.html, .js, .css, .py, .md) в UTF-8</li>
+            <li>✅ Додає правильні meta теги в HTML файли</li>
+            <li>✅ Перевіряє кодування всіх файлів</li>
+        </ul>
+        <h2>2. Ручне виправлення в редакторі</h2>
+        <p>Якщо використовуєте редактор коду (VS Code, Notepad++, тощо):</p>
+        <ol>
+            <li><strong>Відкрийте файл з проблемою</strong></li>
+            <li><strong>Перевірте кодування файлу:</strong>
+                <ul>
+                    <li>VS Code: Подивіться внизу справа (має бути "UTF-8")</li>
+                    <li>Notepad++: Encoding → Convert to UTF-8</li>
+                </ul>
+            </li>
+            <li><strong>Збережіть файл як UTF-8</strong></li>
+        </ol>
+        <h2>3. Перевірка в браузері</h2>
+        <p>Після виправлення:</p>
+        <ol>
+            <li><strong>Очистіть кеш браузера:</strong>
+                <ul>
+                    <li>Chrome/Edge: <code>Ctrl + Shift + Delete</code></li>
+                    <li>Firefox: <code>Ctrl + Shift + Delete</code></li>
+                    <li>Або просто: <code>Ctrl + F5</code> (жорстке оновлення)</li>
+                </ul>
+            </li>
+            <li><strong>Перевірте, що HTML має правильні теги:</strong>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+    &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;
+    &lt;meta charset="UTF-8"&gt;</code></pre>
+            </li>
+        </ol>
+        <h2>4. Перевірка після виправлення</h2>
+        <p>Перевірте, що українські символи відображаються правильно:</p>
+        <ul>
+            <li>✅ "Вхід / Реєстрація"</li>
+            <li>✅ "Вийти"</li>
+            <li>✅ "Пароль"</li>
+            <li>✅ "Увійти"</li>
+            <li>✅ "Реєстрація успішна!"</li>
+        </ul>
+        <div class="success">
+            <strong>✅ Важливо:</strong>
+            <ul>
+                <li>Всі HTML файли мають <code>&lt;meta charset="UTF-8"&gt;</code></li>
+                <li>Всі файли збережені в UTF-8</li>
+                <li>Браузер оновлено (Ctrl + F5)</li>
+                <li>Кеш браузера очищено</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

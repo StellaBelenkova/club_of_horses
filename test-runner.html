@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модульне тестування - Horse Club API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .test-header h1 {
+            font-size: 32px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        .test-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .test-results {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        .test-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: var(--pastel-cream);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .summary-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-rose);
+            margin-bottom: 10px;
+        }
+        .summary-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .test-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .test-item {
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-item.passed {
+            border-left-color: #10b981;
+            background: var(--pastel-mint);
+        }
+        .test-item.failed {
+            border-left-color: #ef4444;
+            background: #fee2e2;
+        }
+        .test-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .test-status {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .test-status.passed {
+            background: #10b981;
+            color: white;
+        }
+        .test-status.failed {
+            background: #ef4444;
+            color: white;
+        }
+        .test-error {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #dc2626;
+            font-style: italic;
+        }
+        .coverage-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .coverage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-mint), var(--accent-rose));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🧪 Модульне тестування API</h1>
+            <p>Тестування бізнес-логіки за принципом AAA (Arrange-Act-Assert)</p>
+        </div>
+        
+        <div class="test-controls">
+            <button class="btn-primary" onclick="runTests()">▶️ Запустити всі тести</button>
+            <button class="btn-secondary" onclick="clearResults()">🗑️ Очистити результати</button>
+        </div>
+        
+        <div class="test-results" id="testResults" style="display: none;">
+            <div class="test-summary" id="testSummary"></div>
+            <div class="coverage-bar">
+                <div class="coverage-fill" id="coverageFill" style="width: 0%">0%</div>
+            </div>
+            <div class="test-list" id="testList"></div>
+        </div>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="test-api.js"></script>
+    <script>
+        async function runTests() {
+            const resultsDiv = document.getElementById('testResults');
+            const summaryDiv = document.getElementById('testSummary');
+            const testListDiv = document.getElementById('testList');
+            const coverageFill = document.getElementById('coverageFill');
+            
+            resultsDiv.style.display = 'block';
+            testListDiv.innerHTML = '<div class="loading">Запуск тестів...</div>';
+            summaryDiv.innerHTML = '';
+            
+            try {
+                const report = await runAllTests();
+                
+                // Оновлюємо summary
+                summaryDiv.innerHTML = `
+                    <div class="summary-card">
+                        <div class="summary-value">${report.total}</div>
+                        <div class="summary-label">Всього тестів</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" style="color: #10b981;">${report.passed}</div>
+                        <div class="summary-label">Пройдено</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" style="color: #ef4444;">${report.failed}</div>
+                        <div class="summary-label">Провалено</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value">${report.coverage.toFixed(1)}%</div>
+                        <div class="summary-label">Покриття</div>
+                    </div>
+                `;
+                
+                // Оновлюємо coverage bar
+                coverageFill.style.width = report.coverage + '%';
+                coverageFill.textContent = report.coverage.toFixed(1) + '%';
+                
+                // Отримуємо детальні результати
+                const horsesReport = await runHorseTests();
+                const bookingsReport = await runBookingTests();
+                const statsReport = await runStatsTests();
+                
+                // Відображаємо тести
+                let allTests = [];
+                
+                // Horses tests
+                horsesReport.tests.forEach(test => {
+                    allTests.push({...test, category: 'Horses API'});
+                });
+                
+                // Bookings tests
+                bookingsReport.tests.forEach(test => {
+                    allTests.push({...test, category: 'Bookings API'});
+                });
+                
+                // Stats tests
+                statsReport.tests.forEach(test => {
+                    allTests.push({...test, category: 'Statistics API'});
+                });
+                
+                testListDiv.innerHTML = allTests.map(test => `
+                    <div class="test-item ${test.status.toLowerCase()}">
+                        <div>
+                            <div class="test-name">[${test.category}] ${test.name}</div>
+                            ${test.error ? `<div class="test-error">Помилка: ${test.error}</div>` : ''}
+                        </div>
+                        <span class="test-status ${test.status.toLowerCase()}">${test.status}</span>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                testListDiv.innerHTML = `<div style="color: #ef4444; padding: 20px;">Помилка: ${error.message}</div>`;
+            }
+        }
+        
+        function clearResults() {
+            document.getElementById('testResults').style.display = 'none';
+            document.getElementById('testList').innerHTML = '';
+            document.getElementById('testSummary').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
+

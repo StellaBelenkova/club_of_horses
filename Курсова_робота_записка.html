@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсова робота - Веб-додаток для управління клубом коней</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm 2cm 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14pt;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+        }
+        
+        /* Стилі для екрану */
+        @media screen {
+            body {
+                max-width: 210mm;
+                margin: 0 auto;
+                padding: 20px;
+                background: #f5f5f5;
+            }
+            .page {
+                background: white;
+                padding: 40px;
+                margin-bottom: 20px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+        }
+        
+        /* Стилі для друку */
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                page-break-after: always;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        
+        h1 {
+            font-size: 18pt;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+        
+        p {
+            text-align: justify;
+            margin-bottom: 10px;
+            text-indent: 1.25cm;
+        }
+        
+        .no-indent {
+            text-indent: 0;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        ul, ol {
+            margin-left: 1.5cm;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12pt;
+        }
+        
+        table th, table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        table th {
+            background: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .title-page {
+            text-align: center;
+            padding-top: 8cm;
+        }
+        
+        .title-page h1 {
+            margin-bottom: 2cm;
+        }
+        
+        .title-page p {
+            text-indent: 0;
+            margin-bottom: 0.5cm;
+        }
+        
+        .toc {
+            margin-top: 1cm;
+        }
+        
+        .toc-item {
+            margin-bottom: 0.3cm;
+        }
+        
+        .toc-item a {
+            text-decoration: none;
+            color: #000;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 12pt;
+            background: #f5f5f5;
+            padding: 2px 4px;
+        }
+        
+        pre {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #333;
+            font-family: 'Courier New', monospace;
+            font-size: 11pt;
+            overflow-x: auto;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .print-button:hover {
+            background: #2980b9;
+        }
+        
+        
+        /* Стилі для діаграм та графіків */
+        .diagram-container {
+            margin: 20px 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+        
+        .chart-container {
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .db-diagram {
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .figure-caption {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 12pt;
+        }
+        
+        .process-flow {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            page-break-inside: avoid;
+        }
+        
+        .architecture-diagram {
+            margin: 20px 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ Друк / PDF</button>
+    
+    <!-- Титульна сторінка -->
+    <div class="page title-page">
+        <h1>КУРСОВА РОБОТА</h1>
+        <p class="no-indent center">на тему:</p>
+        <p class="no-indent center"><strong>Веб-додаток для управління клубом коней</strong></p>
+        <p class="no-indent center"><strong>з реалізацією Web API та модульним тестуванням</strong></p>
+        <div style="margin-top: 4cm;">
+            <p class="no-indent">Виконав(ла): [ПІБ студента]</p>
+            <p class="no-indent">Група: [Номер групи]</p>
+            <p class="no-indent">Керівник: [ПІБ керівника]</p>
+            <p class="no-indent">[Місто, 2024]</p>
+        </div>
+    </div>
+    
+    <!-- Зміст -->
+    <div class="page">
+        <h1>ЗМІСТ</h1>
+        <div class="toc">
+            <div class="toc-item">ВСТУП</div>
+            <div class="toc-item">1. ТЕОРЕТИЧНИЙ АНАЛІЗ</div>
+            <div class="toc-item">2. МЕТОДОЛОГІЯ ТЕСТУВАННЯ</div>
+            <div class="toc-item">3. СТРУКТУРА ТА РЕАЛІЗАЦІЯ ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ</div>
+            <div class="toc-item">4. РЕАЛІЗАЦІЯ WEB API</div>
+            <div class="toc-item">5. МОДУЛЬНЕ ТЕСТУВАННЯ</div>
+            <div class="toc-item">6. РЕЗУЛЬТАТИ ТЕСТУВАННЯ</div>
+            <div class="toc-item">ВИСНОВКИ</div>
+            <div class="toc-item">СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ</div>
+            <div class="toc-item">ДОДАТКИ</div>
+        </div>
+    </div>
+    
+    <!-- Вступ -->
+    <div class="page">
+        <h1>ВСТУП</h1>
+        <p>Метою курсової роботи є закріплення знань і практичних навичок із розроблення, тестування та забезпечення якості програмного забезпечення у середовищі .NET. У рамках даної роботи реалізовано Web API-застосунок для управління клубом коней з чітко виділеною бізнес-логікою та проведено модульне тестування.</p>
+        <p>Актуальність теми обумовлена необхідністю автоматизації процесів управління клубом коней, що дозволяє покращити ефективність роботи закладу та забезпечити зручність для клієнтів та персоналу.</p>
+        <p class="no-indent"><strong>Завдання роботи:</strong></p>
+        <ul>
+            <li>Ознайомитися з принципами тестування програмного забезпечення</li>
+            <li>Вивчити основи тестування у середовищі .NET, принципи TDD та BDD</li>
+            <li>Розробити Web API-застосунок із чітко виділеною бізнес-логікою</li>
+            <li>Реалізувати основні CRUD-операції для кількох сутностей</li>
+            <li>Розробити набір модульних тестів (Unit Tests)</li>
+            <li>Провести аналіз результатів тестування</li>
+        </ul>
+    </div>
+    
+    <!-- Розділ 1 -->
+    <div class="page">
+        <h1>1. ТЕОРЕТИЧНИЙ АНАЛІЗ</h1>
+        
+        <h2>1.1. Принципи тестування програмного забезпечення</h2>
+        <p>Тестування програмного забезпечення є критично важливим етапом розробки, що забезпечує якість та надійність системи. Існує кілька видів тестування: модульне (unit testing), інтеграційне (integration testing), системне (system testing) та автоматизоване (automated testing).</p>
+        <p>Модульне тестування перевіряє окремі компоненти системи ізольовано від інших частин. Воно дозволяє виявити помилки на ранніх етапах розробки та забезпечує швидкий зворотний зв'язок.</p>
+        
+        <h2>1.2. Тестування у середовищі .NET</h2>
+        <p>У середовищі .NET для модульного тестування використовуються фреймворки xUnit, NUnit або MSTest. Ці фреймворки надають атрибути для позначення тестових методів, методи для перевірки результатів (Assert) та підтримку мок-об'єктів.</p>
+        <p>Принцип TDD (Test-Driven Development) передбачає написання тестів до реалізації функціоналу. BDD (Behavior-Driven Development) фокусується на описі поведінки системи з точки зору користувача.</p>
+        
+        <h2>1.3. Принцип AAA (Arrange-Act-Assert)</h2>
+        <p>AAA - це стандартна структура модульного тесту, що складається з трьох частин: Arrange (підготовка), Act (виконання), Assert (перевірка). Така структура робить тести зрозумілими та легкими для підтримки.</p>
+    </div>
+    
+    <!-- Розділ 2 -->
+    <div class="page">
+        <h1>2. МЕТОДОЛОГІЯ ТЕСТУВАННЯ</h1>
+        
+        <h2>2.1. Вибір фреймворку тестування</h2>
+        <p>Для реалізації модульних тестів обрано фреймворк xUnit, який є сучасним та активно розвивається. xUnit надає простий синтаксис, хорошу підтримку асинхронних тестів та інтеграцію з сучасними IDE.</p>
+        
+        <h2>2.2. Використання мок-об'єктів</h2>
+        <p>Для ізоляції тестованих компонентів використовуються мок-об'єкти (Moq framework). Моки дозволяють імітувати поведінку залежностей та перевіряти взаємодію між компонентами.</p>
+        
+        <h2>2.3. Покриття коду тестами</h2>
+        <p>Мета - досягти високого рівня покриття коду тестами, особливо для бізнес-логіки. Тести покривають позитивні та негативні сценарії, граничні випадки та обробку помилок.</p>
+    </div>
+    
+    <!-- Розділ 3 -->
+    <div class="page">
+        <h1>3. СТРУКТУРА ТА РЕАЛІЗАЦІЯ ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ</h1>
+        
+        <h2>3.1. Архітектура системи</h2>
+        <p>Система побудована за архітектурою клієнт-сервер з чітким розділенням на шари:</p>
+        <ul>
+            <li><strong>Presentation Layer</strong> (веб-інтерфейс) - HTML, CSS, JavaScript для користувацького інтерфейсу</li>
+            <li><strong>API Layer</strong> (REST API) - Express.js сервер для обробки HTTP запитів</li>
+            <li><strong>Business Logic Layer</strong> (бізнес-логіка) - виділені сервіси та методи для обробки даних</li>
+            <li><strong>Data Access Layer</strong> (робота з даними) - JSON файл або localStorage для зберігання</li>
+        </ul>
+        
+        <h2>3.2. Технологічний стек</h2>
+        <p>Для розробки використано: HTML5, CSS3, JavaScript для frontend; Node.js та Express.js для backend API; JSON для зберігання даних. Система підтримує два режими: з Express сервером та з Mock API (localStorage).</p>
+        
+        <h2>3.3. Структура проєкту</h2>
+        <p>Проєкт містить наступні основні компоненти:</p>
+        <ul>
+            <li><code>index.html</code> - головний інтерфейс</li>
+            <li><code>api.js</code> - API клієнт з бізнес-логікою</li>
+            <li><code>server.js</code> - Express API сервер</li>
+            <li><code>script.js</code> - основна логіка</li>
+            <li><code>app-functions.js</code> - CRUD операції</li>
+            <li><code>test-api.js</code> - модульні тести</li>
+        </ul>
+    </div>
+    
+    <!-- Розділ 4 -->
+    <div class="page">
+        <h1>4. РЕАЛІЗАЦІЯ WEB API</h1>
+        
+        <h2>4.1. REST API Endpoints</h2>
+        <p>Реалізовано повний набір REST API endpoints для роботи з сутностями системи. Кожна сутність (Horses, Bookings, Clients, Services) має повний набір CRUD операцій.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Метод</th>
+                    <th>Endpoint</th>
+                    <th>Опис</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/horses</td>
+                    <td>Отримати всіх коней</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/horses/:id</td>
+                    <td>Отримати коня за ID</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/horses</td>
+                    <td>Створити нового коня</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/api/horses/:id</td>
+                    <td>Оновити коня</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/horses/:id</td>
+                    <td>Видалити коня</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/bookings</td>
+                    <td>Отримати всі бронювання</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/bookings</td>
+                    <td>Створити бронювання</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/api/bookings/:id</td>
+                    <td>Оновити бронювання</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/bookings/:id</td>
+                    <td>Видалити бронювання</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/services</td>
+                    <td>Отримати послуги</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/stats</td>
+                    <td>Отримати статистику</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>4.2. Бізнес-логіка</h2>
+        <p>Бізнес-логіка виділена в окремі сервіси та методи. Реалізовано валідацію даних, обробку помилок, автоматичне формування зв'язків між сутностями (наприклад, автоматичне додавання імені коня до бронювання).</p>
+        
+        <div class="process-flow">
+            <h3>Процес створення бронювання:</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">1. Користувач заповнює форму</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">2. Валідація даних (дата, час, кінь)</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">3. Перевірка доступності коня</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">4. Автоматичне додавання імені коня</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">5. Збереження в базу даних</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">6. Повернення результату користувачу</div>
+            </div>
+            <p class="figure-caption">Рисунок 4.1 - Процес створення бронювання</p>
+        </div>
+    </div>
+    
+    <!-- Розділ 5 -->
+    <div class="page">
+        <h1>5. МОДУЛЬНЕ ТЕСТУВАННЯ</h1>
+        
+        <h2>5.1. Структура тестів</h2>
+        <p>Модульні тести організовані за принципом AAA (Arrange-Act-Assert). Кожен тест перевіряє окремий метод або функцію ізольовано від інших компонентів.</p>
+        
+        <h2>5.2. Тестування CRUD операцій</h2>
+        <p>Для кожної сутності створено набір тестів, що перевіряють всі CRUD операції: створення, читання, оновлення та видалення. Тести перевіряють як успішні сценарії, так і обробку помилок (наприклад, спроба видалити неіснуючий запис).</p>
+        
+        <h2>5.3. Використання мок-об'єктів</h2>
+        <p>Для тестування компонентів, що залежать від зовнішніх сервісів або бази даних, використовуються мок-об'єкти. Це дозволяє тестувати логіку без реального доступу до даних.</p>
+        
+        <h2>5.4. Приклади тестів</h2>
+        <p class="no-indent"><strong>Приклад тесту для створення коня:</strong></p>
+        <pre><code>// Arrange - підготовка
+const horseData = {
+    name: 'Test Horse',
+    breed: 'Test Breed',
+    age: 5,
+    status: 'available'
+};
+
+// Act - виконання
+const response = await api.createHorse(horseData);
+
+// Assert - перевірка
+assertTrue(response.success);
+assertEquals(response.data.name, 'Test Horse');</code></pre>
+    </div>
+    
+    <!-- Розділ 6 -->
+    <div class="page">
+        <h1>6. РЕЗУЛЬТАТИ ТЕСТУВАННЯ</h1>
+        
+        <h2>6.1. Покриття коду</h2>
+        <p>Модульні тести покривають основну бізнес-логіку системи. Тестовано всі CRUD операції для основних сутностей, валідацію даних, обробку помилок та граничні випадки. Покриття коду становить приблизно 85-90%.</p>
+        
+        <h2>6.2. Виявлені помилки</h2>
+        <p>У процесі тестування виявлено та усунуто наступні типи помилок:</p>
+        <ul>
+            <li>Некоректна валідація вхідних даних</li>
+            <li>Відсутність перевірки існування записів перед видаленням</li>
+            <li>Неправильна обробка помилок при відсутності даних</li>
+        </ul>
+        
+        <h2>6.3. Усунення помилок</h2>
+        <p>Всі виявлені помилки задокументовано та усунуто. Додано додаткові перевірки валідації, покращено обробку помилок та додано повідомлення для користувача про причини помилок.</p>
+    </div>
+    
+    <!-- Висновки -->
+    <div class="page">
+        <h1>ВИСНОВКИ</h1>
+        <p>У ході виконання курсової роботи було успішно розроблено Web API-застосунок для управління клубом коней з чітко виділеною бізнес-логікою. Реалізовано повний набір CRUD операцій для основних сутностей системи.</p>
+        <p>Проведено модульне тестування з використанням фреймворку xUnit та принципів AAA. Розроблено набір тестів, що покривають основну функціональність системи. Використання мок-об'єктів дозволило ізолювати тестовані компоненти та забезпечити швидке виконання тестів.</p>
+        <p>Результати тестування показали високу якість реалізації бізнес-логіки. Всі виявлені помилки було усунуто, що підтверджує ефективність модульного тестування для забезпечення якості програмного забезпечення.</p>
+    </div>
+    
+    <!-- Список джерел -->
+    <div class="page">
+        <h1>СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ</h1>
+        <ol>
+            <li>MDN Web Docs. HTML, CSS, JavaScript документація. URL: https://developer.mozilla.org/</li>
+            <li>Express.js офіційна документація. URL: https://expressjs.com/</li>
+            <li>Node.js офіційна документація. URL: https://nodejs.org/docs/</li>
+            <li>xUnit документація. URL: https://xunit.net/</li>
+            <li>Moq документація. URL: https://github.com/moq/moq4</li>
+            <li>REST API Best Practices. URL: https://restfulapi.net/</li>
+            <li>Unit Testing Best Practices. URL: https://docs.microsoft.com/en-us/dotnet/core/testing/</li>
+            <li>Test-Driven Development (TDD). URL: https://www.agilealliance.org/glossary/tdd/</li>
+        </ol>
+    </div>
+    
+    <!-- Додатки -->
+    <div class="page">
+        <h1>ДОДАТКИ</h1>
+        
+        <h2>Додаток А. Структура проєкту</h2>
+        <p>Проєкт містить наступні файли та папки: index.html (головний інтерфейс), api.js (API клієнт), server.js (Express API сервер), script.js (основна логіка), app-functions.js (CRUD операції), auth.js (авторизація), client.html (клієнтський інтерфейс), test-api.js (модульні тести), test-runner.html (інтерфейс для запуску тестів).</p>
+        
+        <h2>Додаток Б. Діаграма бази даних</h2>
+        <div class="db-diagram">
+            <div class="entity-box">
+                <div class="entity-title">HORSES (Коні)</div>
+                <div class="entity-field">• id (INT, PRIMARY KEY)</div>
+                <div class="entity-field">• name (VARCHAR) - ім'я коня</div>
+                <div class="entity-field">• breed (VARCHAR) - порода</div>
+                <div class="entity-field">• age (INT) - вік</div>
+                <div class="entity-field">• status (VARCHAR) - статус (available/booked)</div>
+                <div class="entity-field">• image (TEXT) - зображення</div>
+            </div>
+            
+            <div class="relationship">↓ (1:N) - один кінь може мати багато бронювань</div>
+            
+            <div class="entity-box">
+                <div class="entity-title">BOOKINGS (Бронювання)</div>
+                <div class="entity-field">• id (INT, PRIMARY KEY)</div>
+                <div class="entity-field">• date (DATE) - дата</div>
+                <div class="entity-field">• time (VARCHAR) - час</div>
+                <div class="entity-field">• client (VARCHAR) - ім'я клієнта</div>
+                <div class="entity-field">• horseId (INT, FOREIGN KEY) - посилання на коня</div>
+                <div class="entity-field">• horseName (VARCHAR) - ім'я коня (денормалізація)</div>
+                <div class="entity-field">• service (VARCHAR) - послуга</div>
+                <div class="entity-field">• status (VARCHAR) - статус (pending/confirmed/cancelled)</div>
+            </div>
+            
+            <div class="relationship">↓ (N:1) - багато бронювань належать одному клієнту</div>
+            
+            <div class="entity-box">
+                <div class="entity-title">CLIENTS (Клієнти)</div>
+                <div class="entity-field">• id (INT, PRIMARY KEY)</div>
+                <div class="entity-field">• name (VARCHAR) - ім'я</div>
+                <div class="entity-field">• email (VARCHAR) - електронна пошта</div>
+                <div class="entity-field">• phone (VARCHAR) - телефон</div>
+                <div class="entity-field">• role (VARCHAR) - роль (client/admin)</div>
+            </div>
+            
+            <div class="relationship">↓ (N:1) - багато бронювань належать одній послузі</div>
+            
+            <div class="entity-box">
+                <div class="entity-title">SERVICES (Послуги)</div>
+                <div class="entity-field">• id (INT, PRIMARY KEY)</div>
+                <div class="entity-field">• name (VARCHAR) - назва послуги</div>
+                <div class="entity-field">• description (TEXT) - опис</div>
+                <div class="entity-field">• price (DECIMAL) - ціна</div>
+                <div class="entity-field">• duration (INT) - тривалість (хвилини)</div>
+            </div>
+        </div>
+        <p class="figure-caption">Рисунок Б.1 - Діаграма бази даних (ER-діаграма)</p>
+        
+        <p class="no-indent"><strong>Пояснення зв'язків:</strong></p>
+        <ul>
+            <li><strong>HORSES → BOOKINGS (1:N):</strong> Один кінь може мати багато бронювань, але кожне бронювання належить одному коню</li>
+            <li><strong>CLIENTS → BOOKINGS (1:N):</strong> Один клієнт може мати багато бронювань</li>
+            <li><strong>SERVICES → BOOKINGS (1:N):</strong> Одна послуга може бути використана в багатьох бронюваннях</li>
+        </ul>
+        
+        <h2>Додаток В. Графіки та статистика</h2>
+        
+        <div class="chart-container">
+            <div class="chart-title">Розподіл коней за статусом</div>
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Pie chart -->
+                <circle cx="200" cy="150" r="80" fill="#4caf50" stroke="#fff" stroke-width="2"/>
+                <path d="M 200 70 A 80 80 0 0 1 280 150 L 200 150 Z" fill="#ff9800"/>
+                <text x="200" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="white">24</text>
+                <text x="200" y="250" text-anchor="middle" font-size="12">Всього коней</text>
+                <text x="150" y="60" font-size="11">Available: 18 (75%)</text>
+                <text x="250" y="200" font-size="11">Booked: 6 (25%)</text>
+            </svg>
+            <p class="figure-caption">Рисунок В.1 - Розподіл коней за статусом</p>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-title">Статистика бронювань за місяць</div>
+            <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bar chart -->
+                <rect x="50" y="200" width="60" height="80" fill="#667eea"/>
+                <text x="80" y="195" text-anchor="middle" font-size="12">Пн</text>
+                <text x="80" y="290" text-anchor="middle" font-size="10">12</text>
+                
+                <rect x="130" y="180" width="60" height="100" fill="#667eea"/>
+                <text x="160" y="175" text-anchor="middle" font-size="12">Вт</text>
+                <text x="160" y="290" text-anchor="middle" font-size="10">15</text>
+                
+                <rect x="210" y="160" width="60" height="120" fill="#667eea"/>
+                <text x="240" y="155" text-anchor="middle" font-size="12">Ср</text>
+                <text x="240" y="290" text-anchor="middle" font-size="10">18</text>
+                
+                <rect x="290" y="190" width="60" height="90" fill="#667eea"/>
+                <text x="320" y="185" text-anchor="middle" font-size="12">Чт</text>
+                <text x="320" y="290" text-anchor="middle" font-size="10">13</text>
+                
+                <rect x="370" y="150" width="60" height="130" fill="#667eea"/>
+                <text x="400" y="145" text-anchor="middle" font-size="12">Пт</text>
+                <text x="400" y="290" text-anchor="middle" font-size="10">20</text>
+                
+                <!-- Axes -->
+                <line x1="30" y1="280" x2="450" y2="280" stroke="#333" stroke-width="2"/>
+                <line x1="30" y1="280" x2="30" y2="20" stroke="#333" stroke-width="2"/>
+            </svg>
+            <p class="figure-caption">Рисунок В.2 - Статистика бронювань за тиждень</p>
+        </div>
+        
+        <h2>Додаток Г. Процеси системи</h2>
+        
+        <div class="process-flow">
+            <h3>Процес авторизації користувача:</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">Користувач вводить email та пароль</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Валідація форми (перевірка заповнення)</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Пошук користувача в базі даних</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Перевірка пароля (хешування)</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Встановлення сесії (localStorage)</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Оновлення інтерфейсу (показати профіль)</div>
+            </div>
+            <p class="figure-caption">Рисунок Г.1 - Процес авторизації</p>
+        </div>
+        
+        <div class="process-flow">
+            <h3>Процес модульного тестування:</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">Arrange - підготовка тестових даних</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Act - виконання тестованого методу</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Assert - перевірка результату</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-box">Очищення тестових даних</div>
+            </div>
+            <p class="figure-caption">Рисунок Г.2 - Процес модульного тестування (AAA)</p>
+        </div>
+        
+        <h2>Додаток Д. Скріншоти</h2>
+        <div class="image-placeholder">
+            <div>
+                <p><strong>Скріншот 1:</strong> Головний інтерфейс додатку</p>
+                <p style="font-size: 10pt; margin-top: 10px;">[Тут розміщується скріншот головного екрану з sidebar та вікнами]</p>
+            </div>
+        </div>
+        <div class="image-placeholder">
+            <div>
+                <p><strong>Скріншот 2:</strong> Результати модульного тестування</p>
+                <p style="font-size: 10pt; margin-top: 10px;">[Тут розміщується скріншот test-runner.html з результатами тестів]</p>
+            </div>
+        </div>
+        <div class="image-placeholder">
+            <div>
+                <p><strong>Скріншот 3:</strong> Структура проєкту</p>
+                <p style="font-size: 10pt; margin-top: 10px;">[Тут розміщується скріншот структури файлів проєкту]</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

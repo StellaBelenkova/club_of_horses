@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертація HTML → PDF</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .step-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .button-secondary {
+            background: #28a745;
+            margin-top: 10px;
+        }
+        .button-secondary:hover {
+            background: #218838;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Конвертація HTML → PDF</h1>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                Відкрийте файл записки
+            </div>
+            <div class="step-content">
+                Відкрийте файл <code>Курсова_робота_записка.html</code> у браузері
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                Натисніть Ctrl + P
+            </div>
+            <div class="step-content">
+                Або натисніть кнопку "🖨️ Друк / PDF" у файлі
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                Виберіть "Зберегти як PDF"
+            </div>
+            <div class="step-content">
+                У списку принтерів виберіть:<br>
+                • "Зберегти як PDF" (Chrome/Edge)<br>
+                • "Microsoft Print to PDF" (Windows)
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                Налаштуйте параметри
+            </div>
+            <div class="step-content">
+                • Формат: <strong>A4</strong><br>
+                • Поля: <strong>Мінімальні</strong><br>
+                • Масштаб: <strong>100%</strong><br>
+                • Колонтитули: <strong>ВИМКНУТИ</strong>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">5</span>
+                Збережіть PDF
+            </div>
+            <div class="step-content">
+                Натисніть "Зберегти" та назвіть файл:<br>
+                <code>Курсова_робота_документація.pdf</code>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <strong>💡 Порада:</strong> Цей метод працює завжди і не потребує встановлення додаткових програм!
+        </div>
+        
+        <a href="Курсова_робота_записка.html" class="button">
+            📄 Відкрити файл записки
+        </a>
+        
+        <a href="index.html" class="button button-secondary">
+            🏠 Назад до додатку
+        </a>
+    </div>
+</body>
+</html>
+

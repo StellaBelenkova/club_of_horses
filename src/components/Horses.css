@@ -1,0 +1,135 @@
+.horses {
+  background: linear-gradient(180deg, white 0%, var(--pastel-cream) 100%);
+}
+
+.horses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.horse-card {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.horse-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-medium);
+}
+
+.horse-image {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.horse-emoji {
+  font-size: 120px;
+  animation: bounce 3s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.horse-info {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.horse-name {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.horse-breed {
+  font-size: 16px;
+  color: var(--accent-rose);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.horse-age {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.horse-description {
+  color: var(--text-medium);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.horse-btn {
+  background: linear-gradient(135deg, var(--accent-rose), var(--accent-lavender));
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+  align-self: flex-start;
+}
+
+.horse-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 968px) {
+  .horses-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .horse-image {
+    height: 200px;
+  }
+  
+  .horse-emoji {
+    font-size: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .horse-info {
+    padding: 25px;
+  }
+  
+  .horse-name {
+    font-size: 24px;
+  }
+  
+  .horse-image {
+    height: 180px;
+  }
+  
+  .horse-emoji {
+    font-size: 80px;
+  }
+}
+
+
+
